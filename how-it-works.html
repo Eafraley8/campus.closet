@@ -1,73 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How It Works | Hawkeye Hanger Student Clothing Exchange</title>
-  <meta name="description" content="See how University of Iowa students post items to rent or buy with pickup or drop-off options, and how buyers and renters browse and contact listers on Hawkeye Hanger.">
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works | Hawkeye Hanger Peer-to-Peer Closet Exchange</title>
+    <meta name="description" content="Learn how University of Iowa students post clothing to rent or buy with pickup or drop-off preferences, and how renters and buyers browse and contact listers on Hawkeye Hanger.">
+    <style>
+        :root {
+            --primary-color: #111111;
+            --accent-gold: #FFCD00;
+            --bg-light: #F9F9F9;
+            --card-bg: #FFFFFF;
+            --text-dark: #222222;
+            --text-muted: #555555;
+            --border-color: #E0E0E0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        .disclaimer-banner {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-bottom: 3px solid var(--accent-gold);
+        }
+
+        header {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 20px;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-title span {
+            background-color: var(--accent-gold);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--accent-gold);
+            color: var(--primary-color);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 25px 20px;
+        }
+
+        .hero {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .step-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        .step-section h2 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        .step-section p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 12px;
+        }
+
+        .step-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-color);
+        }
+
+        footer {
+            background-color: #FFFFFF;
+            border-top: 1px solid var(--border-color);
+            padding: 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        footer nav ul {
+            justify-content: center;
+        }
+
+        .footer-notice {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        @media (min-width: 600px) {
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="fictional-notice-top">
-    <!-- PASTE EXACT WORD-FOR-WORD FICTIONAL-SITE NOTICE HERE -->
-  </div>
 
-  <header>
-    <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="dress-rental.html">Dress Rental</a>
-      <a href="gameday-outfits.html">Game Day Outfits</a>
-      <a href="used-suits.html">Used Suits</a>
-      <a href="how-it-works.html" aria-current="page">How It Works</a>
-    </nav>
-  </header>
-
-  <main>
-    <section>
-      <h1>How Hawkeye Hanger Works</h1>
-      <p>
-        Hawkeye Hanger is a peer-to-peer student clothing exchange built for University of Iowa undergraduates looking to share outfits for campus events, Hawkeye game days, formals, interviews, and internships. Rather than letting formalwear, game-day gear, or professional outfits sit unused in a dorm closet or apartment, students can list pieces to rent out for a short window or sell outright at budget-friendly student prices. On the other side of the exchange, students who need an outfit for a specific weekend, rush or formal event, career fair, or presentation can browse listings by category and reach out directly to the student who posted the item.
-      </p>
-      <p>
-        Keeping exchanges local around Iowa City makes sharing practical and affordable without shipping delays or high retail markups. Every listing outlines the item's key details up front so both the person posting and the person interested in borrowing or buying know what to expect before meeting up on campus or nearby.
-      </p>
-    </section>
-
-    <section>
-      <h2>Posting Items to Rent or Buy</h2>
-      <p>
-        If you have clothing in your closet that other Iowa students could use, you can create a listing and choose whether you want to offer the piece for rental or for sale. Renting works well for special-occasion dresses, suits, blazers, and themed game-day looks that someone only needs for a single game, date party, formal, or interview week while letting you keep ownership of the garment afterward. Selling works best for items you no longer wear or want to pass along permanently to another student who will get regular use out of them.
-      </p>
-      <p>
-        When setting up a post, you clearly specify whether the item is available to rent, to buy, or under your preferred terms, along with helpful sizing, condition notes, and availability dates. Setting clear expectations from the start helps match your listing with students whose timeline and budget line up with what you are offering.
-      </p>
-    </section>
-
-    <section>
-      <h2>Setting Your Pickup or Drop-Off Preference</h2>
-      <p>
-        Because student schedules vary across classes, work shifts, and campus activities, every post lets you state your preferred method for handing off the item. You can indicate whether you prefer in-person pickup at a convenient spot, dropping the item off with the buyer or renter, or coordinating a simple campus handoff that fits both schedules.
-      </p>
-      <p>
-        Listing your pickup or drop-off preference right in the post saves back-and-forth confusion later. Students browsing the site can see upfront how a handoff would work before reaching out, making it easier to coordinate a smooth exchange around classes or campus routines.
-      </p>
-    </section>
-
-    <section>
-      <h2>Browsing Listings and Contacting the Poster</h2>
-      <p>
-        If you are looking for an outfit, you can browse available pieces across sections like dress rentals, game-day outfits, and used suits to find styles, sizes, and options that fit your occasion and price point. Once you spot an item you want to rent or buy, you can review the listing details—including whether it is for rent or sale and the poster's pickup or drop-off preference—and get in contact with the person who posted it.
-      </p>
-      <p>
-        Reaching out directly to the lister lets you confirm availability for your dates, ask quick questions about fit or condition, and finalize pickup or drop-off details. Whether you are posting clothes from your own closet or searching for your next game-day or formal look, Hawkeye Hanger connects University of Iowa students directly so great outfits stay in rotation across campus.
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="fictional-notice-footer">
-      <!-- PASTE EXACT WORD-FOR-WORD FICTIONAL-SITE NOTICE HERE -->
+    <div class="disclaimer-banner">
+        This is a fictional website created for educational purposes as part of MKTG:4400 at the University of Iowa. It is not a real business.
     </div>
-  </footer>
+
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo-title">Hawkeye <span>Hanger</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dress-rental.html">Dress Rentals</a></li>
+                    <li><a href="gameday-outfits.html">Game Day Outfits</a></li>
+                    <li><a href="used-suits.html">Used Suits</a></li>
+                    <li><a href="how-it-works.html" class="active">How It Works</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>How Hawkeye Hanger Works</h1>
+            <p>Hawkeye Hanger connects University of Iowa students across dorms, apartments, and downtown Iowa City so you can list outfits from your own closet or find affordable pieces to rent or buy from peers on campus.</p>
+        </section>
+
+        <section class="step-section">
+            <h2>1. Post Items to Rent or Buy</h2>
+            <p>If you have formal dresses, game day overalls, vintage Hawkeye sweatshirts, or professional suits sitting in your closet, you can post them on Hawkeye Hanger and choose whether you want to offer each piece for rent or for sale. Renting is ideal when you want to keep an outfit you love—such as a semi-formal dress or interview blazer—while letting another student borrow it for a single weekend, date party, or career fair. Selling works best when you are ready to clear closet space and pass an item along permanently to another student at a budget-friendly price.</p>
+            <p>When creating your post, you include the item's size, condition, occasion category, and whether it is listed as a rental or a permanent purchase. Setting those terms upfront ensures that students browsing the site immediately know what is available and how the exchange is structured.</p>
+        </section>
+
+        <section class="step-section">
+            <h2>2. Choose Your Preferred Pickup or Drop-Off Method</h2>
+            <p>Because student schedules vary around classes, campus jobs, and weekend events, every poster specifies their preferred handoff method right in the listing. You can note whether you prefer in-person pickup at a convenient dorm lobby, apartment building, or campus spot, or whether you are willing to drop the item off directly with the renter or buyer.</p>
+            <p>Listing your pickup or drop-off preference ahead of time eliminates unnecessary back-and-forth messaging and keeps exchanges local in Iowa City with zero shipping fees or delivery delays. Both sides know exactly how the handoff will happen before agreeing to a rental or purchase.</p>
+        </section>
+
+        <section class="step-section">
+            <h2>3. Browse Listings and Contact the Poster</h2>
+            <p>On the other side of the exchange, if you are looking for an outfit to rent or buy, you can browse through Dress Rentals, Game Day Outfits, and Used Suits to compare styles, sizes, and local availability. Each listing displays whether the garment is offered for rent or sale alongside the poster's stated pickup or drop-off preference.</p>
+            <p>Once you find the exact piece you want for an upcoming game day, formal, or Tippie career fair, you simply reach out directly to the student who posted the listing. Messaging the poster lets you confirm availability for your dates, ask quick questions about fit or condition, and lock in a convenient campus pickup or drop-off time.</p>
+            <a href="dress-rental.html" class="btn">Start Browsing Listings</a>
+        </section>
+    </main>
+
+    <footer>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dress-rental.html">Dress Rentals</a></li>
+                <li><a href="gameday-outfits.html">Game Day Outfits</a></li>
+                <li><a href="used-suits.html">Used Suits</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+            </ul>
+        </nav>
+        <p class="footer-notice">This is a fictional website created for educational purposes as part of MKTG:4400 at the University of Iowa. It is not a real business.</p>
+    </footer>
+
 </body>
 </html>
